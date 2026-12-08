@@ -17,7 +17,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  margin-bottom: 1rem;
 }
 
 .patternRow {
@@ -38,6 +37,7 @@
   display: flex;
   align-items: center;
   gap: 0.25rem;
+  max-width: 100%;
 }
 
 .anchor {
@@ -59,6 +59,12 @@
   color: var(--color-text-primary);
 }
 
+/* 正規表現の入力欄だけ広げ、狭い画面では入力欄の枠に収まるまで縮む */
+.inputWrapper .input {
+  width: 44ch;
+  min-width: 0;
+}
+
 .input:focus {
   outline: none;
   border-color: var(--color-primary);
@@ -77,6 +83,40 @@
 .inputError:focus {
   border-color: var(--color-accent);
   box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.1);
+}
+
+.insertButton {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-card);
+  color: var(--color-primary);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.insertButton:hover {
+  background-color: var(--color-bg-hover);
+  border-color: var(--color-primary);
+}
+
+.rowClearButton {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-card);
+  color: var(--color-text-secondary);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rowClearButton:hover {
+  background-color: var(--color-bg-hover);
+  border-color: var(--color-text-secondary);
 }
 
 .removeButton {
@@ -104,12 +144,8 @@
   margin-left: 80px;
 }
 
-.buttonGroup {
-  display: flex;
-  gap: 0.5rem;
-}
-
 .addButton {
+  margin-bottom: 0.75rem;
   padding: 0.5rem 1rem;
   border: 1px solid var(--color-border);
   background-color: var(--color-bg-card);
