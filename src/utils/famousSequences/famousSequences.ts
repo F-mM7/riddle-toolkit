@@ -15,6 +15,9 @@ export interface CopyAction {
   charCount: number;
 }
 
+/** コピーする文字列で、要素と要素の間に入れる区切り(1 行に 1 要素ずつにする) */
+const COPY_SEPARATOR = '\n';
+
 /** 区切り(改行・空白)だけからなる 1 文字か */
 const SEPARATOR_PATTERN = /^\s+$/;
 
@@ -27,7 +30,7 @@ export function countContentChars(text: string): number {
 }
 
 /**
- * コピー対象の指定がない表の、列の語を元の順に区切りなしでつなげたものをコピーするボタン 1 つ
+ * コピー対象の指定がない表の、列の語を元の順にコピーするボタン 1 つ
  * 文言はグリッドの語の種類で決める。グリッドが複数ある表では決められないのでエラーにする
  */
 function defaultCopyTarget(
@@ -40,11 +43,12 @@ function defaultCopyTarget(
     );
   }
   const label = defaultLabels[sequence.grids[0].kind];
-  return { label, description: label, toText: ([words]) => words.join('') };
+  return { label, description: label, toWords: ([words]) => words };
 }
 
 /**
  * 表に付けるコピーボタンごとの文言とコピーする文字列を作る
+ * コピーする文字列は、要素を区切り(COPY_SEPARATOR)でつなげたもの
  * シーケンスにコピー対象の指定がなければ、既定のボタン 1 つにする
  */
 export function toCopyActions(
@@ -56,7 +60,7 @@ export function toCopyActions(
   ];
   const gridWords = toGridWords(sequence);
   return targets.map((target) => {
-    const text = target.toText(gridWords);
+    const text = target.toWords(gridWords).join(COPY_SEPARATOR);
     return {
       label: target.label,
       description: target.description,

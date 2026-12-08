@@ -26,8 +26,11 @@ export interface CopyTarget {
   label: string;
   /** 読み上げ用の説明で「〜をコピー」の「〜」に入れる語 */
   description: string;
-  /** 表のグリッドごとの列の語(上のグリッドから順。各グリッドは左の列から順)から、コピーする文字列を作る */
-  toText: (gridWords: readonly (readonly string[])[]) => string;
+  /**
+   * 表のグリッドごとの列の語(上のグリッドから順。各グリッドは左の列から順)から、コピーする要素を順に取り出す
+   * 要素どうしの区切りはコピーする文字列を作る側で入れる
+   */
+  toWords: (gridWords: readonly (readonly string[])[]) => readonly string[];
 }
 
 /**
@@ -46,7 +49,7 @@ export interface FamousSequence {
   /** 表に縦に連結するグリッド(上から順)。列は要素ごとに揃えるため、どのグリッドも要素数が同じ */
   grids: readonly VerticalGrid[];
   /**
-   * 表に付けるコピーボタン(左から順)。省略時は、列の語をそのままつなげたものをコピーするボタン 1 つにする
+   * 表に付けるコピーボタン(左から順)。省略時は、列の語を元の順にコピーするボタン 1 つにする
    * (省略できるのはグリッドが 1 つの表だけ)
    */
   copyTargets?: readonly CopyTarget[];
@@ -106,17 +109,17 @@ const KANA_ABBREVIATION_AND_FULL_COPY_TARGETS: readonly CopyTarget[] = [
   {
     label: 'かな',
     description: 'かな',
-    toText: ([kana]) => kana.join(''),
+    toWords: ([kana]) => kana,
   },
   {
     label: '英略',
     description: '英語の略称',
-    toText: ([, english]) => english.map(abbreviate).join(''),
+    toWords: ([, english]) => english.map(abbreviate),
   },
   {
     label: '英フル',
     description: '英語のフル綴り',
-    toText: ([, english]) => english.join(''),
+    toWords: ([, english]) => english,
   },
 ];
 
@@ -262,12 +265,12 @@ const PLANETS: FamousSequence = {
     {
       label: '略',
       description: '略称',
-      toText: () => PLANET_ABBREVIATION_READINGS.join(''),
+      toWords: () => PLANET_ABBREVIATION_READINGS,
     },
     {
       label: 'フル',
       description: '正式名',
-      toText: ([fullNames]) => fullNames.join(''),
+      toWords: ([fullNames]) => fullNames,
     },
   ],
 };
@@ -328,12 +331,12 @@ const RAINBOW: FamousSequence = {
     {
       label: '訓',
       description: '訓読み',
-      toText: ([kun]) => kun.join(''),
+      toWords: ([kun]) => kun,
     },
     {
       label: '音',
       description: '音読み',
-      toText: ([, on]) => on.join(''),
+      toWords: ([, on]) => on,
     },
   ],
 };
@@ -367,22 +370,12 @@ const FINGERS: FamousSequence = {
   ],
 };
 
-/** 名前を 1 行に 1 つずつ、改行でつなげたものをコピーするボタン(コピー専用のカード用) */
-const LINE_SEPARATED_KANA_COPY_TARGETS: readonly CopyTarget[] = [
-  {
-    label: 'かな',
-    description: 'かな',
-    toText: ([names]) => names.join('\n'),
-  },
-];
-
 // 都道府県名(地方公共団体コード順。北海道から沖縄)。47 件あるので表は見せず、コピーだけにする
 const PREFECTURES: FamousSequence = {
   id: 'prefectures',
   name: '都道府県名',
   view: 'copyOnly',
   grids: [kanaGrid(PREFECTURES_IN_CODE_ORDER)],
-  copyTargets: LINE_SEPARATED_KANA_COPY_TARGETS,
 };
 
 // 県庁所在地名(都道府県名と同じ地方公共団体コード順)。表は見せず、コピーだけにする
@@ -391,11 +384,9 @@ const CAPITALS: FamousSequence = {
   name: '県庁所在地名',
   view: 'copyOnly',
   grids: [kanaGrid(CAPITALS_IN_CODE_ORDER)],
-  copyTargets: LINE_SEPARATED_KANA_COPY_TARGETS,
 };
 
 // 五十音(清音 46 文字。あ〜ん)。46 件あるので表は見せず、コピーだけにする
-// 1 文字ずつの要素なので、区切りなしでつなげたもの(あいうえお…をん)をコピーする(既定のコピーボタン)
 const GOJUON: FamousSequence = {
   id: 'gojuon',
   name: '五十音',
