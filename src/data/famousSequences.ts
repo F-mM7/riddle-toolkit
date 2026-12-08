@@ -408,19 +408,22 @@ const GOJUON: FamousSequence = {
   grids: [kanaGrid(SEION)],
 };
 
+// 並び順: 表で見せるもの(table)を先、コピーだけのもの(copyOnly)を後にし、その中は謎検での出現頻度の高い順。同数なら元の順を保つ
+// 出現頻度は、謎検の対策問題集 18 冊・1776 問の解説で、そのシーケンスの知識(並び・まとまり・対応)を使って解く問題の数(2026-12 時点)
+// 各行末の数がその問題数。シーケンスを足すときも同じ規則で位置を決める
 export const FAMOUS_SEQUENCES: readonly FamousSequence[] = [
-  { id: ETO.id, name: ETO.name, grids: [readingGrid(requireReadings(ETO.items))] },
-  WEEKDAYS,
-  MONTHS,
-  PLANETS,
-  NANAKUSA,
-  DOREMI_SONG,
-  KIMIGAYO,
-  RAINBOW,
-  DIRECTION_ENGLISH,
-  SEASON_ENGLISH,
-  FINGERS,
-  PREFECTURES,
-  CAPITALS,
-  GOJUON,
+  WEEKDAYS, // 47
+  { id: ETO.id, name: ETO.name, grids: [readingGrid(requireReadings(ETO.items))] }, // 38
+  FINGERS, // 15
+  DIRECTION_ENGLISH, // 14
+  PLANETS, // 13
+  SEASON_ENGLISH, // 7
+  MONTHS, // 4
+  DOREMI_SONG, // 4
+  KIMIGAYO, // 3
+  RAINBOW, // 3
+  NANAKUSA, // 0
+  GOJUON, // 160
+  PREFECTURES, // 42
+  CAPITALS, // 8
 ];
