@@ -26,6 +26,7 @@ import {
   Calculator,
   Brush,
   ArrowDownAZ,
+  Boxes,
 } from 'lucide-react';
 
 /** ツールのジャンル(トップページの区切り) */
@@ -216,6 +217,13 @@ export const TOOLS: ToolInfo[] = [
     path: '/prefecture-regex',
     genre: 'sequence',
     icon: MapPin,
+  },
+  {
+    id: 'prefecture-set',
+    name: '都道府県集合',
+    path: '/prefecture-set',
+    genre: 'sequence',
+    icon: Boxes,
   },
   {
     id: 'national-holidays',

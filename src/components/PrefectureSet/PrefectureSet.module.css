@@ -1,0 +1,155 @@
+.container {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.inputSection,
+.resultSection {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-card);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border);
+  min-width: 0;
+}
+
+.inputSection {
+  flex: 1;
+}
+
+.resultSection {
+  flex: 2.5;
+}
+
+.selectors {
+  margin-bottom: 0.5rem;
+}
+
+.label {
+  margin: 0 0 1rem 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.textarea {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-family: 'Courier New', monospace;
+  background-color: var(--color-bg-main);
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  color: var(--color-text-primary);
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.warning {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  overflow-wrap: anywhere;
+}
+
+.truncated {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.875rem;
+  color: var(--color-accent);
+}
+
+.status {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.noResults {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-accent);
+}
+
+.resultList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.resultCard {
+  background-color: var(--color-bg-main);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.name {
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.assignments {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  color: var(--color-text-secondary);
+  font-family: 'Courier New', monospace;
+}
+
+.assignment {
+  overflow-wrap: anywhere;
+}
+
+.toggle {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  background-color: var(--color-bg-hover);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background-color: var(--color-border);
+}
+
+@media (max-width: 1024px) {
+  .container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    gap: 1rem;
+  }
+
+  .inputSection,
+  .resultSection {
+    padding: 1rem;
+  }
+
+  .label {
+    font-size: 1.1rem;
+  }
+}

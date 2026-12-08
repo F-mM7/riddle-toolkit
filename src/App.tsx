@@ -26,6 +26,7 @@ import { NationalHolidays } from './components/NationalHolidays/NationalHolidays
 import { CryptarithmSolver } from './components/CryptarithmSolver/CryptarithmSolver';
 import { StrokeCount } from './components/StrokeCount/StrokeCount';
 import { LineSorter } from './components/LineSorter/LineSorter';
+import { PrefectureSet } from './components/PrefectureSet/PrefectureSet';
 
 function App() {
   return (
@@ -58,6 +59,7 @@ function App() {
           <Route path="/cryptarithm-solver" element={<CryptarithmSolver />} />
           <Route path="/stroke-count" element={<StrokeCount />} />
           <Route path="/line-sorter" element={<LineSorter />} />
+          <Route path="/prefecture-set" element={<PrefectureSet />} />
         </Routes>
       </Layout>
     </BrowserRouter>
