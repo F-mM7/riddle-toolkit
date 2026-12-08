@@ -5,6 +5,7 @@ import {
   LAST_ANNOUNCED_YEAR,
   MAX_YEAR,
   MIN_YEAR,
+  dayNumberOfYear,
   listHolidays,
   parseYear,
 } from '../../utils/nationalHolidays/nationalHolidays';
@@ -118,6 +119,9 @@ export function NationalHolidays() {
                     日
                   </th>
                   <th scope="col">曜日</th>
+                  <th scope="col" className={styles.num}>
+                    通算日
+                  </th>
                   <th scope="col">名前</th>
                   <th scope="col">読み</th>
                   <th scope="col">種別</th>
@@ -131,6 +135,7 @@ export function NationalHolidays() {
                     <td className={h.weekday === 0 ? styles.sunday : undefined}>
                       {weekdayLabel(h.weekday)}
                     </td>
+                    <td className={styles.num}>{dayNumberOfYear(year, h.month, h.day)}</td>
                     <td>{h.name}</td>
                     <td>{h.reading}</td>
                     <td className={styles.kind}>{KIND_LABELS[h.kind]}</td>

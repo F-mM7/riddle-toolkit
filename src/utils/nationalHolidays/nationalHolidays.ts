@@ -121,6 +121,11 @@ function dayOfYear(year: number, month: number, day: number): number {
   return (Date.UTC(year, month - 1, day) - Date.UTC(year, 0, 1)) / 86_400_000;
 }
 
+/** 1 月 1 日を 1 日目として、その日が年の何日目かを返す(うるう年は 3 月 1 日以降が 1 増える) */
+export function dayNumberOfYear(year: number, month: number, day: number): number {
+  return dayOfYear(year, month, day) + 1;
+}
+
 function dateOf(year: number, index: number): { month: number; day: number; weekday: number } {
   const date = new Date(Date.UTC(year, 0, 1 + index));
   return { month: date.getUTCMonth() + 1, day: date.getUTCDate(), weekday: date.getUTCDay() };

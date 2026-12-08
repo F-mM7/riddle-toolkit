@@ -146,7 +146,7 @@
   color: var(--color-text-secondary);
 }
 
-/* 月・日の列。桁数が違っても数字の右端がそろうよう右寄せにする */
+/* 月・日・通算日の列。桁数が違っても数字の右端がそろうよう右寄せにする */
 .table .num {
   text-align: right;
   font-variant-numeric: tabular-nums;
