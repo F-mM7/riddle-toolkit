@@ -302,6 +302,18 @@ const DOREMI_SONG: FamousSequence = {
   ],
 };
 
+// 君が代の歌詞(句ごと)。出典: 国旗及び国歌に関する法律(平成11年法律第127号)別記第二の歌詞
+// (「君が代は 千代に八千代に さざれ石の いわおとなりて こけのむすまで」)。
+// 法令の本文は著作権の目的とならない(著作権法第13条第1号)ため、画面に出典は出さない
+const KIMIGAYO: FamousSequence = {
+  id: 'kimigayo',
+  name: '君が代',
+  // ドレミのうたと同じく、表記(漢字)は別に持たず、仮名だけにする
+  grids: [
+    kanaGrid(['きみがよは', 'ちよにやちよに', 'さざれいしの', 'いわおとなりて', 'こけのむすまで']),
+  ],
+};
+
 // 虹の色(日本で一般的な7色。外側の赤から)の訓読み
 const RAINBOW_ITEMS: readonly FamousSequenceItem[] = [
   { display: '赤', reading: 'あか' },
@@ -403,6 +415,7 @@ export const FAMOUS_SEQUENCES: readonly FamousSequence[] = [
   PLANETS,
   NANAKUSA,
   DOREMI_SONG,
+  KIMIGAYO,
   RAINBOW,
   DIRECTION_ENGLISH,
   SEASON_ENGLISH,
