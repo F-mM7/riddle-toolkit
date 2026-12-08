@@ -25,6 +25,7 @@ import { FamousSequences } from './components/FamousSequences/FamousSequences';
 import { NationalHolidays } from './components/NationalHolidays/NationalHolidays';
 import { CryptarithmSolver } from './components/CryptarithmSolver/CryptarithmSolver';
 import { StrokeCount } from './components/StrokeCount/StrokeCount';
+import { LineSorter } from './components/LineSorter/LineSorter';
 
 function App() {
   return (
@@ -56,6 +57,7 @@ function App() {
           <Route path="/national-holidays" element={<NationalHolidays />} />
           <Route path="/cryptarithm-solver" element={<CryptarithmSolver />} />
           <Route path="/stroke-count" element={<StrokeCount />} />
+          <Route path="/line-sorter" element={<LineSorter />} />
         </Routes>
       </Layout>
     </BrowserRouter>

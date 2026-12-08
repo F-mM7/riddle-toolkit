@@ -25,6 +25,7 @@ import {
   CalendarDays,
   Calculator,
   Brush,
+  ArrowDownAZ,
 } from 'lucide-react';
 
 /** ツールのジャンル(トップページの区切り) */
@@ -96,6 +97,13 @@ export const TOOLS: ToolInfo[] = [
     path: '/cube-visualizer',
     genre: 'view',
     icon: Box,
+  },
+  {
+    id: 'line-sorter',
+    name: '昇順並び替え',
+    path: '/line-sorter',
+    genre: 'view',
+    icon: ArrowDownAZ,
   },
   {
     id: 'char-shifter',
